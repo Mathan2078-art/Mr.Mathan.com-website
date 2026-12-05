@@ -1,171 +1,494 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>Mr. Mathan</title>
-</head>
-<body>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<img src="Mathan.Jpeg" alt="Mathan" width="200">
-
-<h1>Welcome to Mr. Mathan Website</h1>
-<p>Hello! I am Mathan, a Computer Science and Engineering (Cyber Security) student at Sairam Engineering College. I am passionate about technology, programming, and web development.</p>
- </section>
-
-    <section id="contact">
-        <h2>Contact Me</h2>
-
-        <p>
-            📧 Email:
-            <a href="mailto:mathan122007@gmail.com">
-                mathan122007@gmail.com
-            </a>
-        </p>
-
-        <p>
-            📱 Phone:
-            <a href="tel:+916381768058">
-                +91 63817 68058
-            </a>
-        </p>
-
-        <p>
-            📷 Instagram:
-            <a href="https://www.instagram.com/__.mathan_20.__?igsh=ZGwxN3k3aDN6M3Rz" target="_blank">
-                @__.mathan_20.__
-            </a>
-        </p>
-
-        <p>
-            💼 LinkedIn:
-            <a href="https://www.linkedin.com/in/mathan-s-07a243303" target="_blank">
-                Mathan S
-            </a>
-        </p>
-    </section>
-  <section id="ask-question">
-        <h2>Ask Me a Question</h2>
-
-        <textarea id="message"
-            placeholder="Type your question here..."
-            rows="5" cols="40"></textarea>
-        <br><br>
-
-        <button onclick="sendToWhatsApp()">Send on WhatsApp</button>
-    </section>
-
-    <script>
-    function sendToWhatsApp() {
-        let message = document.getElementById("message").value;
-
-        if (message.trim() === "") {
-            alert("Please enter a message!");
-            return;
-        }
-
-        let whatsappURL =
-            "https://wa.me/916381768058?text=" +
-            encodeURIComponent(message);
-
-        window.open(whatsappURL, "_blank");
-    }
-    </script>
-     <section id="visitors">
-        <h2>Visitors</h2>
-
-        <!-- hitwebcounter Code START -->
-        <a href="https://www.hitwebcounter.com/" target="_blank" rel="noopener" title="Stylish Counter">
-            <img src="https://www.hitwebcounter.com/counter/counter.php?page=21505162&style=0021&nbdigits=5&type=page"
-                 alt="Stylish Counter"
-                 decoding="async"
-                 style="border:0;max-width:100%;height:auto;" />
-        </a>
-        <br>
-
-        <a href="https://www.hitwebcounter.com/" target="_blank" rel="noopener"
-           style="font-family:Geneva, Arial, Helvetica, sans-serif;font-size:9px;color:#76766B;text-decoration:none;font-weight:bold;">
-            Visitors
-        </a>
-        <!-- hitwebcounter Code END -->
-    </section>
- <!-- Particles Background -->
-<div id="particles-js"></div>
-
-<!-- Particles JS Library -->
-<script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
-
-<script>
-particlesJS("particles-js", {
-  "particles": {
-    "number": {
-      "value": 80
-    },
-    "color": {
-      "value": "#ffffff"
-    },
-    "shape": {
-      "type": "circle"
-    },
-    "opacity": {
-      "value": 0.5
-    },
-    "size": {
-      "value": 3
-    },
-    "move": {
-      "enable": true,
-      "speed": 2
-    }
-  }
-});
-</script>
+<title>Mr. Mathan | Personal Website</title>
 
 <style>
-#particles-js {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: #0f172a; /* Background color */
-  z-index: -1;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
-</style>
- <button onclick="toggleMode()" id="theme-btn">
-    🌙 Dark / Light Mode
-</button>
 
-<script>
-function toggleMode() {
-    document.body.classList.toggle("light-mode");
-}
-</script>
-
-<style>
 body {
-    background-color: #121212;
+    font-family: Arial, sans-serif;
+    background: #07152e;
     color: white;
-    transition: 0.5s;
+    transition: 0.4s;
+    line-height: 1.7;
 }
 
-.light-mode {
-    background-color: white;
-    color: black;
+#particles-js {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
 }
+
+header {
+    padding: 65px 20px 30px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 38px;
+    color: #38bdf8;
+}
+
+header p {
+    margin-top: 12px;
+    color: #cbd5e1;
+}
+
+section {
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 30px;
+    background: rgba(15, 35, 70, 0.92);
+    border: 1px solid #1e6091;
+    border-radius: 16px;
+    box-shadow: 0 5px 25px rgba(0, 150, 255, 0.12);
+}
+
+h2 {
+    color: #38bdf8;
+    margin-bottom: 18px;
+}
+
+/* Theme button */
 
 #theme-btn {
     position: fixed;
-    top: 20px;
-    right: 20px;
-    padding: 10px 15px;
+    top: 15px;
+    right: 15px;
+    padding: 11px 16px;
+    background: #0284c7;
+    color: white;
     border: none;
-    border-radius: 20px;
+    border-radius: 25px;
     cursor: pointer;
-    font-size: 16px;
+    z-index: 10;
+}
+
+/* Profile and poster */
+
+.profile-section {
+    display: grid;
+    grid-template-columns: 0.7fr 1.3fr;
+    gap: 22px;
+    align-items: center;
+}
+
+.profile-section img {
+    width: 100%;
+    border-radius: 15px;
+    object-fit: cover;
+}
+
+.poster {
+    width: 100%;
+    border-radius: 15px;
+    display: block;
+}
+
+/* Introduction */
+
+.intro {
+    text-align: center;
+}
+
+.intro p {
+    color: #dbeafe;
+    margin-bottom: 12px;
+}
+
+/* Student support */
+
+.support-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin-top: 20px;
+}
+
+.support-card {
+    padding: 20px;
+    background: rgba(2, 132, 199, 0.15);
+    border: 1px solid #2563a5;
+    border-radius: 12px;
+}
+
+.support-card h3 {
+    color: #38bdf8;
+    margin-bottom: 8px;
+}
+
+/* Contact */
+
+.contact-item {
+    margin: 15px 0;
+    overflow-wrap: anywhere;
+}
+
+a {
+    color: #38bdf8;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* WhatsApp question */
+
+textarea {
+    width: 100%;
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid #38bdf8;
+    background: #0f172a;
+    color: white;
+    resize: vertical;
+    font-size: 15px;
+}
+
+.main-btn {
+    padding: 12px 22px;
+    background: #0284c7;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 15px;
+    font-size: 15px;
+}
+
+.main-btn:hover {
+    background: #0369a1;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #94a3b8;
+}
+
+/* Light mode */
+
+body.light-mode {
+    background: #f1f5f9;
+    color: #0f172a;
+}
+
+body.light-mode section {
+    background: rgba(255, 255, 255, 0.96);
+    border-color: #bae6fd;
+}
+
+body.light-mode header p,
+body.light-mode .intro p {
+    color: #334155;
+}
+
+body.light-mode .support-card {
+    background: #e0f2fe;
+    border-color: #7dd3fc;
+}
+
+body.light-mode .support-card h3,
+body.light-mode h2 {
+    color: #0369a1;
+}
+
+body.light-mode textarea {
+    background: white;
+    color: #0f172a;
+}
+
+body.light-mode footer {
+    color: #475569;
+}
+
+/* Mobile responsive */
+
+@media (max-width: 700px) {
+
+    header h1 {
+        font-size: 28px;
+    }
+
+    .profile-section {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-section img {
+        max-width: 250px;
+        margin: auto;
+    }
+
+    .support-grid {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        margin: 18px 12px;
+        padding: 20px;
+    }
 }
 </style>
- <button onclick="toggleMode()" id="theme-btn">
+</head>
+
+<body>
+
+<div id="particles-js"></div>
+
+<button onclick="toggleMode()" id="theme-btn">
     🌙 Dark / Light Mode
 </button>
+
+<header>
+    <h1>Welcome to Mr. Mathan Website</h1>
+    <p>Technology • Programming • Innovation • Learning</p>
+</header>
+
+<!-- Profile Photo and Poster -->
+
+<section class="profile-section">
+
+    <div>
+        <img src="Mathan.Jpeg" alt="Mathan Profile Photo">
+    </div>
+
+    <div>
+        <img
+            src="pharmacy-ai-poster.png"
+            alt="Bridging Medical Science and Technology Poster"
+            class="poster"
+        >
+    </div>
+
+</section>
+
+<!-- Introduction -->
+
+<section class="intro">
+
+    <h2>About Me</h2>
+
+    <p>
+        Hello! I am Mathan, a Computer Science and Engineering
+        (Cyber Security) student at Sairam Engineering College.
+    </p>
+
+    <p>
+        I am passionate about technology, programming,
+        Artificial Intelligence and web development.
+        I enjoy exploring how technology can create
+        meaningful solutions in different fields.
+    </p>
+
+    <p>
+        My current initiative is focused on helping
+        Pharmacy students explore the world of technology
+        through Python programming and Artificial Intelligence.
+    </p>
+
+    <p>
+        My goal is to help interested Pharmacy students
+        understand how Python and AI can be learned
+        and applied in pharmacy-related academic projects
+        and technology-based solutions.
+    </p>
+
+</section>
+
+<!-- Pharmacy Student Support -->
+
+<section>
+
+    <h2>Student Support Services</h2>
+
+    <p>
+        <strong>Bridging Medical Science & Technology</strong>
+    </p>
+
+    <p>
+        I welcome Pharmacy students who are interested
+        in learning and exploring Python and AI.
+    </p>
+
+    <div class="support-grid">
+
+        <div class="support-card">
+            <h3>🐍 Python Programming</h3>
+            <p>
+                Python basics, programming concepts
+                and practical learning support.
+            </p>
+        </div>
+
+        <div class="support-card">
+            <h3>🤖 Artificial Intelligence</h3>
+            <p>
+                Explore AI concepts and their
+                applications in pharmacy-related areas.
+            </p>
+        </div>
+
+        <div class="support-card">
+            <h3>💊 Pharmacy Technology</h3>
+            <p>
+                Understand how programming and AI
+                can support pharmacy-related ideas.
+            </p>
+        </div>
+
+        <div class="support-card">
+            <h3>💡 Projects & Guidance</h3>
+            <p>
+                Learning resources, project ideas
+                and practical implementation guidance.
+            </p>
+        </div>
+
+    </div>
+
+    <p style="margin-top:25px;">
+        Interested Pharmacy students can contact me
+        through this website to discuss learning
+        and technology-related opportunities.
+    </p>
+
+</section>
+
+<!-- Contact -->
+
+<section id="contact">
+
+    <h2>Contact Me</h2>
+
+    <p class="contact-item">
+        📧 Email:
+        <a href="mailto:mathan122007@gmail.com">
+            mathan122007@gmail.com
+        </a>
+    </p>
+
+    <p class="contact-item">
+        📱 Phone:
+        <a href="tel:+916381768058">
+            +91 63817 68058
+        </a>
+    </p>
+
+    <p class="contact-item">
+        💼 LinkedIn:
+        <a href="https://www.linkedin.com/in/mathan-s-07a243303"
+           target="_blank" rel="noopener">
+            Mathan S
+        </a>
+    </p>
+
+</section>
+
+<!-- Ask a Question -->
+
+<section id="ask-question">
+
+    <h2>Ask Me a Question</h2>
+
+    <p>
+        Have questions about Python, AI or pharmacy-related
+        technology learning? Send me a message.
+    </p>
+
+    <br>
+
+    <textarea
+        id="message"
+        placeholder="Type your question here..."
+        rows="5">
+    </textarea>
+
+    <button class="main-btn" onclick="sendToWhatsApp()">
+        Send on WhatsApp
+    </button>
+
+</section>
+
+<footer>
+    <p>© 2026 Mr. Mathan. All Rights Reserved.</p>
+    <p>Learn • Code • Innovate</p>
+</footer>
+
+<!-- Particles JS -->
+
+<script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+
+<script>
+
+if (window.particlesJS) {
+    particlesJS("particles-js", {
+        particles: {
+            number: {
+                value: 55
+            },
+            color: {
+                value: "#38bdf8"
+            },
+            shape: {
+                type: "circle"
+            },
+            opacity: {
+                value: 0.4
+            },
+            size: {
+                value: 3
+            },
+            move: {
+                enable: true,
+                speed: 1.5
+            }
+        },
+        interactivity: {
+            events: {
+                onhover: {
+                    enable: true,
+                    mode: "repulse"
+                }
+            }
+        }
+    });
+}
+
+// Dark / Light Mode
+
+function toggleMode() {
+    document.body.classList.toggle("light-mode");
+}
+
+// WhatsApp Message
+
+function sendToWhatsApp() {
+
+    let message = document.getElementById("message").value;
+
+    if (message.trim() === "") {
+        alert("Please enter a message!");
+        return;
+    }
+
+    let whatsappURL =
+        "https://wa.me/916381768058?text=" +
+        encodeURIComponent(message);
+
+    window.open(whatsappURL, "_blank");
+}
+
+</script>
+
 </body>
-  
 </html>
