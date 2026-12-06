@@ -26,6 +26,7 @@ body {
     position: fixed;
     inset: 0;
     z-index: -1;
+    pointer-events: none;
 }
 
 header {
@@ -58,6 +59,15 @@ h2 {
     margin-bottom: 18px;
 }
 
+h3 {
+    color: #38bdf8;
+    margin-bottom: 10px;
+}
+
+p {
+    margin-bottom: 10px;
+}
+
 /* Theme button */
 
 #theme-btn {
@@ -70,7 +80,7 @@ h2 {
     border: none;
     border-radius: 25px;
     cursor: pointer;
-    z-index: 10;
+    z-index: 100;
 }
 
 /* Profile and poster */
@@ -119,11 +129,105 @@ h2 {
     background: rgba(2, 132, 199, 0.15);
     border: 1px solid #2563a5;
     border-radius: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+    color: white;
+    text-align: left;
+    font: inherit;
+    width: 100%;
+}
+
+.support-card:hover {
+    transform: translateY(-5px);
+    background: rgba(2, 132, 199, 0.28);
+    border-color: #38bdf8;
+    box-shadow: 0 5px 20px rgba(56,189,248,0.15);
 }
 
 .support-card h3 {
     color: #38bdf8;
     margin-bottom: 8px;
+}
+
+.learn-more {
+    display: block;
+    margin-top: 12px;
+    color: #38bdf8;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* Detail pages */
+
+.detail-page {
+    animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.detail-heading {
+    text-align: center;
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+.detail-heading .big-icon {
+    font-size: 48px;
+}
+
+.detail-heading h1 {
+    color: #38bdf8;
+    font-size: 32px;
+    margin: 10px 0;
+}
+
+.detail-box {
+    background: rgba(2,132,199,0.10);
+    border: 1px solid #2563a5;
+    border-radius: 12px;
+    padding: 22px;
+    margin: 18px 0;
+}
+
+.detail-box ul {
+    padding-left: 25px;
+}
+
+.detail-box li {
+    margin: 8px 0;
+}
+
+.detail-box p {
+    color: inherit;
+}
+
+.back-btn {
+    padding: 12px 22px;
+    background: #0284c7;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+    margin-bottom: 20px;
+}
+
+.back-btn:hover {
+    background: #0369a1;
+}
+
+.detail-cta {
+    text-align: center;
+    margin-top: 25px;
 }
 
 /* Contact */
@@ -176,6 +280,12 @@ footer {
     color: #94a3b8;
 }
 
+/* Hidden pages */
+
+[hidden] {
+    display: none !important;
+}
+
 /* Light mode */
 
 body.light-mode {
@@ -184,7 +294,7 @@ body.light-mode {
 }
 
 body.light-mode section {
-    background: rgba(255, 255, 255, 0.96);
+    background: rgba(255,255,255,0.96);
     border-color: #bae6fd;
 }
 
@@ -196,11 +306,22 @@ body.light-mode .intro p {
 body.light-mode .support-card {
     background: #e0f2fe;
     border-color: #7dd3fc;
+    color: #0f172a;
 }
 
 body.light-mode .support-card h3,
-body.light-mode h2 {
+body.light-mode h2,
+body.light-mode .detail-heading h1 {
     color: #0369a1;
+}
+
+body.light-mode .detail-box {
+    background: #eaf6ff;
+    border-color: #7dd3fc;
+}
+
+body.light-mode .detail-box p {
+    color: #334155;
 }
 
 body.light-mode textarea {
@@ -237,7 +358,17 @@ body.light-mode footer {
         margin: 18px 12px;
         padding: 20px;
     }
+
+    .detail-heading h1 {
+        font-size: 25px;
+    }
+
+    #theme-btn {
+        padding: 9px 12px;
+        font-size: 12px;
+    }
 }
+
 </style>
 </head>
 
@@ -248,6 +379,10 @@ body.light-mode footer {
 <button onclick="toggleMode()" id="theme-btn">
     🌙 Dark / Light Mode
 </button>
+
+<!-- ================= HOME PAGE ================= -->
+
+<div id="home-page">
 
 <header>
     <h1>Welcome to Mr. Mathan Website</h1>
@@ -305,7 +440,7 @@ body.light-mode footer {
 
 </section>
 
-<!-- Pharmacy Student Support -->
+<!-- Student Support Services -->
 
 <section>
 
@@ -322,37 +457,61 @@ body.light-mode footer {
 
     <div class="support-grid">
 
-        <div class="support-card">
+        <button class="support-card"
+            onclick="openPage('python')">
+
             <h3>🐍 Python Programming</h3>
+
             <p>
                 Python basics, programming concepts
                 and practical learning support.
             </p>
-        </div>
 
-        <div class="support-card">
+            <span class="learn-more">Explore More →</span>
+
+        </button>
+
+        <button class="support-card"
+            onclick="openPage('ai')">
+
             <h3>🤖 Artificial Intelligence</h3>
+
             <p>
                 Explore AI concepts and their
                 applications in pharmacy-related areas.
             </p>
-        </div>
 
-        <div class="support-card">
+            <span class="learn-more">Explore More →</span>
+
+        </button>
+
+        <button class="support-card"
+            onclick="openPage('pharmacy')">
+
             <h3>💊 Pharmacy Technology</h3>
+
             <p>
                 Understand how programming and AI
                 can support pharmacy-related ideas.
             </p>
-        </div>
 
-        <div class="support-card">
+            <span class="learn-more">Explore More →</span>
+
+        </button>
+
+        <button class="support-card"
+            onclick="openPage('projects')">
+
             <h3>💡 Projects & Guidance</h3>
+
             <p>
                 Learning resources, project ideas
                 and practical implementation guidance.
             </p>
-        </div>
+
+            <span class="learn-more">Explore More →</span>
+
+        </button>
 
     </div>
 
@@ -424,57 +583,565 @@ body.light-mode footer {
     <p>Learn • Code • Innovate</p>
 </footer>
 
-<!-- Particles JS -->
+</div>
+
+
+<!-- ================= PYTHON PAGE ================= -->
+
+<div id="python-page" class="detail-page" hidden>
+
+<section>
+
+    <button class="back-btn" onclick="goHome()">
+        ← Back to Home
+    </button>
+
+    <div class="detail-heading">
+        <div class="big-icon">🐍</div>
+        <h1>Python Programming</h1>
+        <p>Learn Programming. Build Solutions. Explore Technology.</p>
+    </div>
+
+    <div class="detail-box">
+        <h2>Introduction to Python</h2>
+
+        <p>
+            Python is a popular, high-level programming language
+            known for its simple syntax and readability.
+            It is widely used in software development,
+            automation, data science and Artificial Intelligence.
+        </p>
+
+        <p>
+            Python is beginner-friendly and helps students
+            understand programming concepts through practical examples.
+        </p>
+    </div>
+
+    <div class="detail-box">
+        <h2>What You Can Learn</h2>
+
+        <ul>
+            <li>Introduction to Python programming</li>
+            <li>Variables and data types</li>
+            <li>Operators and expressions</li>
+            <li>Conditional statements (if, elif, else)</li>
+            <li>Loops (for and while)</li>
+            <li>Lists, tuples and dictionaries</li>
+            <li>Functions and modules</li>
+            <li>File handling</li>
+            <li>Basic problem solving</li>
+        </ul>
+    </div>
+
+    <div class="detail-box">
+        <h2>Python in Pharmacy</h2>
+
+        <p>
+            Python can help Pharmacy students explore
+            programming-based solutions for academic
+            and research-related activities.
+        </p>
+
+        <ul>
+            <li>Organizing and analyzing sample data</li>
+            <li>Creating simple medicine inventory applications</li>
+            <li>Visualizing scientific data</li>
+            <li>Automating repetitive data-processing tasks</li>
+            <li>Developing educational applications</li>
+        </ul>
+    </div>
+
+    <div class="detail-box">
+        <h2>Practical Learning Examples</h2>
+
+        <h3>Example 1: Simple Python Program</h3>
+
+        <pre><code>name = input("Enter your name: ")
+print("Welcome", name)
+
+</code></pre>
+
+        <h3>Example 2: Simple Calculation</h3>
+
+        <pre><code>a = 10
+b = 20
+
+total = a + b
+
+print("Total:", total)</code></pre>
+
+        <p>
+            These examples help beginners understand
+            input, output and basic calculations.
+        </p>
+    </div>
+
+    <div class="detail-box">
+        <h2>Learning Goal</h2>
+
+        <p>
+            The goal is to help students develop basic
+            programming knowledge and gradually apply
+            Python to practical academic ideas.
+        </p>
+    </div>
+
+    <div class="detail-cta">
+        <button class="main-btn" onclick="goHome()">
+            Back to Main Website
+        </button>
+    </div>
+
+</section>
+
+</div>
+
+
+<!-- ================= AI PAGE ================= -->
+
+<div id="ai-page" class="detail-page" hidden>
+
+<section>
+
+    <button class="back-btn" onclick="goHome()">
+        ← Back to Home
+    </button>
+
+    <div class="detail-heading">
+        <div class="big-icon">🤖</div>
+        <h1>Artificial Intelligence</h1>
+        <p>Discover AI. Understand Intelligence. Explore Applications.</p>
+    </div>
+
+    <div class="detail-box">
+        <h2>Introduction to Artificial Intelligence</h2>
+
+        <p>
+            Artificial Intelligence (AI) is a field of
+            computer science that focuses on developing
+            systems capable of performing tasks that
+            normally require human intelligence.
+        </p>
+
+        <p>
+            AI is used in areas such as image recognition,
+            language processing, data analysis and
+            intelligent decision-support systems.
+        </p>
+    </div>
+
+    <div class="detail-box">
+        <h2>What You Can Learn</h2>
+
+        <ul>
+            <li>Introduction to Artificial Intelligence</li>
+            <li>Machine Learning fundamentals</li>
+            <li>Deep Learning basics</li>
+            <li>Natural Language Processing</li>
+            <li>Image recognition concepts</li>
+            <li>Data analysis</li>
+            <li>AI tools and applications</li>
+            <li>Introduction to intelligent systems</li>
+        </ul>
+    </div>
+
+    <div class="detail-box">
+        <h2>AI Applications in Pharmacy</h2>
+
+        <p>
+            AI offers opportunities to explore how
+            technology can support pharmacy education,
+            research and healthcare-related processes.
+        </p>
+
+        <ul>
+            <li>Medicine information classification</li>
+            <li>Analyzing educational datasets</li>
+            <li>Drug research data exploration</li>
+            <li>Medical image analysis concepts</li>
+            <li>Healthcare information organization</li>
+            <li>AI-assisted educational applications</li>
+        </ul>
+
+        <p>
+            AI-based systems should support qualified
+            professionals and should not replace
+            professional medical judgment.
+        </p>
+    </div>
+
+    <div class="detail-box">
+        <h2>How Python Supports AI</h2>
+
+        <p>
+            Python is widely used in AI development
+            because of its libraries and tools.
+        </p>
+
+        <ul>
+            <li>NumPy – Numerical computing</li>
+            <li>Pandas – Data analysis</li>
+            <li>Matplotlib – Data visualization</li>
+            <li>Scikit-learn – Machine Learning</li>
+            <li>TensorFlow – Deep Learning</li>
+        </ul>
+    </div>
+
+    <div class="detail-box">
+        <h2>Learning Goal</h2>
+
+        <p>
+            Help Pharmacy students understand the basic
+            concepts of AI and discover how intelligent
+            technology can be explored in pharmacy-related
+            academic projects.
+        </p>
+    </div>
+
+    <div class="detail-cta">
+        <button class="main-btn" onclick="goHome()">
+            Back to Main Website
+        </button>
+    </div>
+
+</section>
+
+</div>
+
+
+<!-- ================= PHARMACY TECHNOLOGY PAGE ================= -->
+
+<div id="pharmacy-page" class="detail-page" hidden>
+
+<section>
+
+    <button class="back-btn" onclick="goHome()">
+        ← Back to Home
+    </button>
+
+    <div class="detail-heading">
+        <div class="big-icon">💊</div>
+        <h1>Pharmacy Technology</h1>
+        <p>Connecting Medical Science with Modern Technology.</p>
+    </div>
+
+    <div class="detail-box">
+        <h2>Introduction</h2>
+
+        <p>
+            Pharmacy Technology explores how programming,
+            Artificial Intelligence and digital systems
+            can be connected with pharmacy and healthcare.
+        </p>
+
+        <p>
+            Technology provides opportunities for Pharmacy
+            students to understand digital solutions and
+            participate in technology-based learning and research.
+        </p>
+    </div>
+
+    <div class="detail-box">
+        <h2>How Technology Supports Pharmacy</h2>
+
+        <ul>
+            <li>Digital medicine inventory management</li>
+            <li>Electronic health information systems</li>
+            <li>Pharmacy data management</li>
+            <li>Digital record organization</li>
+            <li>Research data analysis</li>
+            <li>Healthcare application development</li>
+        </ul>
+    </div>
+
+    <div class="detail-box">
+        <h2>Role of Python in Pharmacy</h2>
+
+        <p>
+            Python can help students create small
+            applications that demonstrate how programming
+            can solve pharmacy-related problems.
+        </p>
+
+        <ul>
+            <li>Medicine inventory tracking</li>
+            <li>Expiry-date tracking demonstrations</li>
+            <li>Sample data analysis</li>
+            <li>Simple pharmacy management applications</li>
+            <li>Scientific data visualization</li>
+        </ul>
+    </div>
+
+    <div class="detail-box">
+        <h2>Role of AI in Pharmacy</h2>
+
+        <ul>
+            <li>AI concepts in drug discovery research</li>
+            <li>Medicine information classification</li>
+            <li>Healthcare data analysis</li>
+            <li>Medical image processing concepts</li>
+            <li>Educational AI applications</li>
+        </ul>
+    </div>
+
+    <div class="detail-box">
+        <h2>Bridging Two Different Fields</h2>
+
+        <p>
+            Pharmacy students have knowledge of medical
+            science, medicines and healthcare.
+        </p>
+
+        <p>
+            Learning programming and AI can help them
+            explore additional opportunities in
+            technology-based research, digital healthcare
+            and interdisciplinary projects.
+        </p>
+
+        <p>
+            The aim is to introduce technology in a simple
+            and understandable way, even for students
+            without previous coding experience.
+        </p>
+    </div>
+
+    <div class="detail-cta">
+        <button class="main-btn" onclick="goHome()">
+            Back to Main Website
+        </button>
+    </div>
+
+</section>
+
+</div>
+
+
+<!-- ================= PROJECTS PAGE ================= -->
+
+<div id="projects-page" class="detail-page" hidden>
+
+<section>
+
+    <button class="back-btn" onclick="goHome()">
+        ← Back to Home
+    </button>
+
+    <div class="detail-heading">
+        <div class="big-icon">💡</div>
+        <h1>Projects & Guidance</h1>
+        <p>Learn. Create. Implement. Innovate.</p>
+    </div>
+
+    <div class="detail-box">
+        <h2>Introduction</h2>
+
+        <p>
+            Learning becomes more effective when students
+            apply their knowledge through practical projects.
+        </p>
+
+        <p>
+            This section introduces project ideas and
+            guidance for Pharmacy students interested
+            in exploring Python, AI and technology.
+        </p>
+    </div>
+
+    <div class="detail-box">
+        <h2>Beginner Python Project Ideas</h2>
+
+        <ul>
+            <li>Simple Medicine Inventory System</li>
+            <li>Medicine Expiry Date Tracker</li>
+            <li>Pharmacy Billing Demonstration</li>
+            <li>Basic Medical Data Organizer</li>
+            <li>Medicine Information Management Application</li>
+        </ul>
+    </div>
+
+    <div class="detail-box">
+        <h2>Artificial Intelligence Project Ideas</h2>
+
+        <ul>
+            <li>Medicine Image Classification Demo</li>
+            <li>Healthcare Information Chatbot</li>
+            <li>Sample Medical Dataset Analysis</li>
+            <li>AI-Based Educational Assistant</li>
+            <li>Pharmacy Information Search Application</li>
+        </ul>
+    </div>
+
+    <div class="detail-box">
+        <h2>Project Development Process</h2>
+
+        <ul>
+            <li><strong>Step 1:</strong> Identify a problem or idea.</li>
+            <li><strong>Step 2:</strong> Understand the requirements.</li>
+            <li><strong>Step 3:</strong> Select suitable technologies.</li>
+            <li><strong>Step 4:</strong> Develop the basic application.</li>
+            <li><strong>Step 5:</strong> Test and improve the project.</li>
+            <li><strong>Step 6:</strong> Prepare documentation and presentation.</li>
+        </ul>
+    </div>
+
+    <div class="detail-box">
+        <h2>Learning Resources</h2>
+
+        <ul>
+            <li>
+                <a href="https://www.python.org/about/gettingstarted/"
+                   target="_blank" rel="noopener">
+                    Python Beginner Learning
+                </a>
+            </li>
+
+            <li>
+                <a href="https://www.w3schools.com/python/"
+                   target="_blank" rel="noopener">
+                    W3Schools Python Tutorial
+                </a>
+            </li>
+
+            <li>
+                <a href="https://www.kaggle.com/learn"
+                   target="_blank" rel="noopener">
+                    Kaggle Learning Resources
+                </a>
+            </li>
+
+            <li>
+                <a href="https://developers.google.com/machine-learning/crash-course"
+                   target="_blank" rel="noopener">
+                    Google Machine Learning Crash Course
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <div class="detail-box">
+        <h2>Guidance & Support</h2>
+
+        <p>
+            Students interested in developing pharmacy-related
+            technology projects can contact me to discuss
+            their ideas, learning requirements and
+            implementation approaches.
+        </p>
+
+        <p>
+            The focus is on beginner-friendly learning,
+            practical exploration and collaborative innovation.
+        </p>
+    </div>
+
+    <div class="detail-cta">
+        <button class="main-btn" onclick="goHome()">
+            Back to Main Website
+        </button>
+    </div>
+
+</section>
+
+</div>
+
+
+<!-- ================= JAVASCRIPT ================= -->
 
 <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
 
 <script>
 
-if (window.particlesJS) {
-    particlesJS("particles-js", {
-        particles: {
-            number: {
-                value: 55
-            },
-            color: {
-                value: "#38bdf8"
-            },
-            shape: {
-                type: "circle"
-            },
-            opacity: {
-                value: 0.4
-            },
-            size: {
-                value: 3
-            },
-            move: {
-                enable: true,
-                speed: 1.5
-            }
-        },
-        interactivity: {
-            events: {
-                onhover: {
-                    enable: true,
-                    mode: "repulse"
-                }
-            }
-        }
-    });
-}
-
 // Dark / Light Mode
 
 function toggleMode() {
     document.body.classList.toggle("light-mode");
+
+    const isLight =
+        document.body.classList.contains("light-mode");
+
+    document.getElementById("theme-btn").textContent =
+        isLight ? "☀️ Light Mode" : "🌙 Dark / Light Mode";
 }
+
+
+// Page Navigation
+
+const pageNames = [
+    "home",
+    "python",
+    "ai",
+    "pharmacy",
+    "projects"
+];
+
+function renderPage() {
+
+    let page = location.hash.replace("#", "") || "home";
+
+    if (!pageNames.includes(page)) {
+        page = "home";
+    }
+
+    document.getElementById("home-page").hidden =
+        page !== "home";
+
+    document.querySelectorAll(".detail-page").forEach(
+        element => {
+            element.hidden =
+                element.id !== page + "-page";
+        }
+    );
+
+    window.scrollTo({
+        top: 0,
+        behavior: "instant"
+    });
+
+    document.title =
+        page === "home"
+        ? "Mr. Mathan | Personal Website"
+        : page.charAt(0).toUpperCase() +
+          page.slice(1) + " | Mr. Mathan";
+}
+
+
+// Open a detail page
+
+function openPage(page) {
+
+    if (!pageNames.includes(page) || page === "home") {
+        return;
+    }
+
+    history.pushState(null, "", "#" + page);
+
+    renderPage();
+}
+
+
+// Return to home
+
+function goHome() {
+
+    history.pushState(null, "", "#home");
+
+    renderPage();
+}
+
+
+// Browser back / forward support
+
+window.addEventListener("popstate", renderPage);
+
 
 // WhatsApp Message
 
 function sendToWhatsApp() {
 
-    let message = document.getElementById("message").value;
+    let message =
+        document.getElementById("message").value;
 
     if (message.trim() === "") {
         alert("Please enter a message!");
@@ -487,6 +1154,57 @@ function sendToWhatsApp() {
 
     window.open(whatsappURL, "_blank");
 }
+
+
+// Particles Animation
+
+if (window.particlesJS) {
+
+    particlesJS("particles-js", {
+
+        particles: {
+            number: {
+                value: 55
+            },
+
+            color: {
+                value: "#38bdf8"
+            },
+
+            shape: {
+                type: "circle"
+            },
+
+            opacity: {
+                value: 0.4
+            },
+
+            size: {
+                value: 3
+            },
+
+            move: {
+                enable: true,
+                speed: 1.5
+            }
+        },
+
+        interactivity: {
+
+            events: {
+                onhover: {
+                    enable: true,
+                    mode: "repulse"
+                }
+            }
+        }
+    });
+}
+
+
+// Load correct page when opening a URL directly
+
+renderPage();
 
 </script>
 
